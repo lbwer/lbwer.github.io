@@ -397,7 +397,7 @@ const CFG = { ap: 3, endYear: 80, maxMembers: 26, trialYear: 12 };
 const LIC_STORE = 'sjl_lic';
 const LIC_BUY = '小红书店铺 1.99 元 · 拍下自动发码 · 虚拟商品，售出不退';
 const LIC_HASHES = ['c3232bd1','68210a17','fc0e9d0f','0192ac2e','f9542a1d','03ea1ff5','85520bfe','6ebec16f','2bc90d69','14ee1d81','ee07c5be','c3e8354c','ae9f3ccd','674e1f7d','c5cb157d','ed78e03e','d25e5275','012a9f85','164c8c19','4799dc2f','c7869282','66dfa225','4f09b3b4','645adc87','c71ef29d','cb476e60','d36cb0aa','2afdfb62','3a4caef4','62429fc3','cd0adf20','7142b07d','e65df31a','2e46ea48','d58b45e5','bac342b6','544eef24','e0b48b93','54192ded','786561f0','5a153150','41f06910','c803a37e','c9a7f7c5','da332818','08f63c82','f54849b3','332c1bfb','1da8bb04','89de0e82','02e5b0bf','0d12cc12','f548ce86','f950b503','fdb13406','bda942fc','fd5c4c98','f5fcd773','12e3e25c','ca3533f9','2c308304','fef64f91','c537282d','62fdf3cb','9ac8a469','678e0f35','4cf55eb7','cf0cef64','9435115f','b736bbef','a16ec780','812e1c4c','7adfa0d6','b320965d','be1d9ed8','74536150','04a6722f','46eac93f','0c4e0476','27210fd8','d827ca03','ea288f5a','c7416b67','76e9571d','6e3941e2','8be916ef','7fcd5435','f2ff490b','bd896d3b','9f346302','cc92f959','21fbc450','2e92b5c2','276f9fc9','18d81f44','cbec45b6','4966ea87','124aa99f','94b5011c','098ea8a9','45b9b62a','b13f4de6','606d9b13','aa06c99c','5fdd0003','1dec677c','1bb775ab','77b2a3d1','ddd49a2b','e8938432','dfa2f464','257b562c','91bc7bb6','eb041494','59f1afe6','b6c807fc','1ed85b6b','3a2248d8','ccfd8a64','9722b005'];
-let LICENSED = false;
+let LICENSED = true;   /* 本版不设卡密，全部开放 */
 function licNorm(v){ return String(v||'').toUpperCase().replace(/[^0-9A-Z]/g,''); }
 function licHash(v){
   const str = licNorm(v);
@@ -1221,7 +1221,7 @@ function viewStart(){
     '</div></div>' +
     '<div class="tip">才学 ' + o.sci + '　勇武 ' + o.mar + '　经营 ' + o.tra + '　家产 ' + o.money + ' 贯　田产 ' + o.land + ' 亩</div>' +
     '<button class="primary cta" data-act="begin">立 族 · 开 局</button>' +
-    '<div class="tip">试玩前 12 年，之后凭卡密续开 · 存档在本地</div>' +
+    '<div class="tip">打开即玩 · 一局约十几分钟 · 存档在本地</div>' +
     '<button class="ghost" data-act="saves">续读旧档</button>' +
     '<div class="sec">怎么玩（三步）</div>' +
     '<div class="steps">' +
