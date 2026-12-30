@@ -1,0 +1,26 @@
+name: Fetch game file
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download single-file game
+        run: |
+          curl -sSL -A "Mozilla/5.0" "https://aka.doubaocdn.com/s/BLeVNNleA5" -o index.html
+          ls -lh index.html
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "chore: add game index.html" || echo "no change"
+          git push
