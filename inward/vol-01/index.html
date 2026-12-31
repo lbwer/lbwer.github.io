@@ -199,7 +199,7 @@ function previewNote(){
 let t=letter();if(!t)return pop('先选一句话','<p>打开一个主题，勾选文字上方的小方框，再预览。空白文字不会被导出。</p>'+btn('close','回去挑选','primary wide'));
 pop('确认要保留的内容','<p class="fine">请检查有没有不想分享的细节。不会自动发给任何人。</p><div class="letter">'+esc(t)+'</div>'+btn('letterCopy','复制文字','primary wide')+btn('letterSave','下载说明书','soft wide'))
 }
-document.addEventListener('change',e=>{let k=e.target.dataset.choose;if(k!=null){(d.include??={})[k]=e.target.checked;freezeSelected();$('#amount').textContent='已选 '+countIncluded()+' 句';save()}});
+document.addEventListener('change',e=>{if(e.target.id==='remember'){modal.querySelector('.fine').textContent=e.target.checked?mem():'仅本次作答。刷新或关闭前请先导出。';return}let k=e.target.dataset.choose;if(k!=null){(d.include??={})[k]=e.target.checked;freezeSelected();$('#amount').textContent='已选 '+countIncluded()+' 句';save()}});
 
 
 const $=q=>document.querySelector(q),app=$('#app'),modal=$('#modal'),num=i=>String(i).padStart(2,'0'),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -233,7 +233,7 @@ for(let i=0;i<10;i++){orbits+='<ellipse cx="260" cy="256" rx="'+(96+i*2.2)+'" ry
 for(let i=1;i<92;i++){stars+='<circle cx="'+(i*71%395)+'" cy="'+(i*93%248)+'" r="'+(.25+i%3*.27)+'" fill="#f9dea6" opacity=".68"/>'}
 return '<svg class="art" viewBox="0 0 400 500" fill="none" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#092c2e"/><stop offset=".48" stop-color="#24615b"/><stop offset=".74" stop-color="#d8af74"/><stop offset="1" stop-color="#233e34"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#84ab94"/><stop offset="1" stop-color="#153e38"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe3ac"/><stop offset="1" stop-color="#e49864"/></linearGradient></defs><path fill="url(#sky)" d="M0 0H400V500H0Z"/>'+stars+orbits+'<circle cx="255" cy="258" r="51" fill="url(#gold)"/><path fill="#92ac90" d="M0 229L38 217L87 253L158 282L196 280L250 305L340 263L400 244V314H0Z"/><path fill="#497d71" d="M0 223L69 250L148 301L189 294L233 314L340 280L400 224V317H0Z"/><path fill="url(#water)" d="M0 312H400V500H0Z"/>'+ripples+'<path fill="#275b51" d="M0 259Q46 257 117 302L201 319L0 334ZM400 251L348 298L294 318L400 333Z"/><path fill="#103f3c" d="M0 294Q50 347 159 369L195 381L0 405ZM400 298Q360 340 339 347L275 367L400 382Z"/><path fill="#0a302f" d="M0 329Q99 401 239 421L400 381V500H0Z"/><g fill="#0c3530"><path d="M188 350q34 5 62 -1l-11 9h-39z"/><circle cx="210" cy="339" r="3.5"/><circle cx="224" cy="338" r="3.5"/><path d="M205 353q3-21 11-3l3 3zm13-1q7-21 11 0z"/></g><path d="M125 210q6 -1 10 4q2 -7 10 -8M150 191q8 -4 12 2q3 -7 11 -7" stroke="#efdbad" stroke-width="1.3"/></svg>'
 }
-const engraving=art(),hdr=()=>'<header>'+btn('home',brand,'logo')+'<div class="right">'+(view==='quiz'?btn('home','稍后再答'):btn('info','测评说明'))+'</div></header>';
+const engraving=art(),hdr=()=>'<header>'+btn('home',brand,'logo')+'<div class="right">'+(view==='quiz'?btn('home',ephemeral||!can?'回到首页':'稍后再答'):btn('info','测评说明'))+'</div></header>';
 const foot=()=>'<footer>'+btn('info','方法、文献与隐私')+' '+btn('help','使用与售后')+'<span>向内 · 仅供自我探索</span>'+(s.ctx>=0&&!demo()?btn('clear','清除记录'):'')+'</footer>';
 let activeObserver=null;
 function watchSections(){
@@ -291,6 +291,18 @@ let ps=flat?[]:pattern(r),main=ps[0],top=main?.a||strong[0],other=main?.b||stron
 let j=main?pairs.findIndex(p=>p[0]===main.a.j):top?pairs.findIndex(p=>p.slice(0,2).includes(top.j)):0;
 return {r,n,flat,strong,ps,main,top,other,mixed,j}
 }
+const headlines=[
+['给彼此一点时间，你也能安心。','一句准信，能让你踏实下来。'],
+['你想先理清心情，再讲给对方听。','你愿意让对方知道，自己也有没把握的时候。'],
+['一起做点小事，就让你觉得亲近。','再喜欢一个人，你也想留点时间给自己。'],
+['有些期待，你会留在话里等对方听见。','心里有期待，你愿意直接开口。'],
+['听见一件难事，你先想到能帮上什么忙。','比起急着给建议，你更想听对方把话讲完。'],
+['话赶话的时候，你想先缓一缓。','有了分歧，你希望趁现在说清楚。'],
+['等气氛松一点，你才愿意再靠近。','吵完以后，你愿意先开口。'],
+['有些不舒服，你可能先放在心里。','不舒服的时候，你愿意说出自己的界限。'],
+['有些喜欢，你更常做给对方看。','你愿意把喜欢说给对方听。'],
+['关于以后，你想边走边看。','对未来有了打算，你愿意早点聊。']
+];
 const fact=q=>'<div class="fact"><small>第 '+(q.i+1)+' 题</small><div>'+q.t+'<strong>'+scale[q.v]+'</strong></div></div>';
 function routes(m){
  const low=!m.r.some(x=>x.n>=3);
@@ -299,11 +311,11 @@ function routes(m){
 }
 function readout(m){
 let {r,n,flat,top,other,main,mixed,ps}=m,ev=r.filter(x=>x.n>=3).length,chosen=top?[top,other].filter(Boolean):[];
-let title=main&&main.a.j===0&&main.a.side===1&&main.b.side===-1?'想快一点听到回应，<br>却习惯等对方先懂。':top?chosen.map(x=>x.label).join('，<wbr>')+'。':!ev?'先给还不了解的部分留白。':flat?'先回到几个具体场景。':mixed.length?'换个场景，答案也会变。':'两端之间，给自己留点余地。';
+let title=main&&main.a.j===0&&main.a.side===1&&main.b.side===-1?'想快一点听到回应，<br>却习惯等对方先懂。':top?headlines[top.j][top.side===1?1:0]:!ev?'先给还不了解的部分留白。':flat?'先回到几个具体场景。':mixed.length?'换个场景，答案也会变。':'两端之间，给自己留点余地。';
 let intro=!ev?'每项至少需要 3 道可计分的回答。你可以补答，也可以先看对话练习。':flat?'有效题都选了同一个选项。题目同时有正向和反向表达，这次只展示位置和原题，请先核对。':main?main.txt:top?top.read:mixed.length?'有些选择在同一主题下相差较大。请对照两件具体的事，看哪些条件改变了你的反应。':'目前没有足够依据提炼突出的偏好。先看看哪些选择让你犹豫，尤其是对象、时间或话题变化时。';
 let focus=main?.b||top;
 return `<section class="summary" id="brief"><div class="caps">${demo()?'虚构示例　/　':'个人报告　/　'}${contexts[d.ctx][0]}　·　${n} 题计分</div><h1>${title}</h1><p>${intro}</p>${routes(m)}
-${top?'<div class="facts"><h3>这次的线索</h3>'+chosen.map(x=>fact(anchor(x))).join('')+'</div><div class="aside"><strong>另一种可能</strong><p>'+themes[m.j][11]+'</p></div>':''}
+${top?'<div class="facts"><h3>这次的线索</h3>'+chosen.map(x=>fact(anchor(x))).join('')+'</div><div class="aside"><strong>还可以想一想 · '+top.d[0]+'</strong><p>'+alts[top.j]+'</p></div>':''}
 ${focus?'<div class="take"><small>'+(d.ctx>=2?'写给自己的问题':'下次可以这样说')+'</small><h2>'+(d.ctx>=2?focusNotes[focus.j][2]:'“'+(main&&main.a.j===0&&main.a.side===1&&main.b.side===-1?themes[0][5]:lineFor(focus))+'”')+'</h2></div>':''}
 <p class="fine">${contexts[d.ctx][2]} ${ev} / 10 项达到展示题数。${!n?'':n<35?'跳过较多，结果仅代表已回答的部分。':''}</p>
 ${ps.length>1?'<h3>还有这些相处时刻</h3>'+ps.slice(1).map(p=>'<details><summary>'+p.t+'</summary><p>'+p.txt+'</p><p class="fine">'+[p.a,p.b].map(x=>x.d[0]+' '+x.val).join('　·　')+'</p></details>').join(''):''}
